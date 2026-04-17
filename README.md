@@ -24,9 +24,9 @@ TaskManagmentProject/
 
 Make sure you have installed:
 
-* Node.js (v16+)
-* Python (3.10+)
-* Poetry
+   Node.js (v16+)
+  Python (3.10+)
+  Poetry
 
 ---
 
