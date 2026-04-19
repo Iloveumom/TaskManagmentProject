@@ -6,8 +6,23 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 # REGISTER
 class RegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, min_length=6)
-
+    email = serializers.EmailField(
+        required=True,
+        allow_blank=False,
+        error_messages={
+            "required": "Email is required",
+            "blank": "Email cannot be empty"
+        }
+    )
+    password = serializers.CharField(
+        write_only=True,
+        min_length=6,
+        error_messages={
+            "required": "Password is required",
+            "blank": "Password cannot be empty",
+            "min_length": "Password must be at least 6 characters"
+        }
+    )
     class Meta:
         model = User
         fields = ['id', 'email', 'password']
@@ -27,9 +42,23 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 #LOGIN
 class LoginSerializer(serializers.Serializer):
-    email = serializers.EmailField()
-    password = serializers.CharField(write_only=True)
-
+    email = serializers.EmailField(
+        required=True,
+        allow_blank=False,
+        error_messages={
+            "required": "Email is required",
+            "blank": "Email cannot be empty"
+        }
+    )
+    password = serializers.CharField(
+        write_only=True,
+        min_length=6,
+        error_messages={
+            "required": "Password is required",
+            "blank": "Password cannot be empty",
+            "min_length": "Password must be at least 6 characters"
+        }
+    )
     def validate(self, data):
         user = authenticate(
             username=data['email'],
